@@ -1,0 +1,89 @@
+/* Apple Book — polish layer.
+ * Loaded LAST (end of <body>) so it sits after every stylesheet injected into <head> at runtime.
+ * It owns: smooth scrolling, overscroll containment, tab/card motion, press springs,
+ * numeric typography, and the winter frost + archive stamp. Individual-property transforms
+ * (scale / translate) are used on purpose: they compose with the transforms legacy rules already set. */
+
+/* ---------- scrolling ---------- */
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%;text-size-adjust:100%;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{overscroll-behavior-y:contain}
+/* inner scrollers: never chain into the page, never animate programmatic jumps (keeps chat pinning crisp) */
+#mb,.tgp,.tgp-body,.abx-refine-layer,.ab-chat-pop,.ab-attach-menu,[role="dialog"],.lchips,.tgrail{overscroll-behavior:contain;scroll-behavior:auto;-webkit-overflow-scrolling:touch}
+#mb,.tgp-body{scroll-padding-block:12px}
+.lchips,.tgrail{scroll-snap-type:x proximity;scroll-padding-inline:4px}
+.lchips>*,.tgrail>*{scroll-snap-align:start}
+
+/* ---------- media: reserve room before it loads so nothing jumps ---------- */
+:is(.bm,.abx-wall-post,.abx-bulletin) img:not([data-abl]):not([width]):not(.tgi):not(.logo):not([class*="ava"]){min-height:132px;min-width:168px;background:var(--sd,#2a1f27);border-radius:14px}
+.bm img,.bm video{max-width:100%}
+.bm audio{min-height:38px;contain:layout}
+.ab-msg-image{background:var(--sd,#2a1f27)}
+
+/* ---------- tab + card motion ---------- */
+@keyframes abFade{from{opacity:0}to{opacity:1}}
+@keyframes abRise{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes abPushIn{from{opacity:0;translate:26px 0}to{opacity:1;translate:0 0}}
+@keyframes abBackIn{from{opacity:0;translate:-26px 0}to{opacity:1;translate:0 0}}
+@keyframes abPop{0%{scale:1}35%{scale:1.3}65%{scale:.94}100%{scale:1}}
+html body #ct.tg-a-tab{animation:abFade .22s ease-out both}
+html body #ct.tg-a-push{animation:abPushIn .34s cubic-bezier(.22,1,.36,1) both}
+html body #ct.tg-a-back{animation:abBackIn .34s cubic-bezier(.22,1,.36,1) both}
+html body #ct.tg-a-tab>*:nth-child(-n+6){animation:abRise .42s cubic-bezier(.22,1,.36,1) both}
+html body #ct.tg-a-tab>*:nth-child(2){animation-delay:36ms}
+html body #ct.tg-a-tab>*:nth-child(3){animation-delay:72ms}
+html body #ct.tg-a-tab>*:nth-child(4){animation-delay:108ms}
+html body #ct.tg-a-tab>*:nth-child(5){animation-delay:144ms}
+html body #ct.tg-a-tab>*:nth-child(6){animation-delay:180ms}
+
+/* ---------- press springs ---------- */
+.abx-action,.abx-inline-actions button,#br-like,.ab-attach-menu button,.chip,.tgpill,.tgbtn,.tgcircle,.ab-profile-hero .ar .b,.ab-sticker{
+  transition-property:scale,background-color,border-color,color,opacity,box-shadow,filter,transform;
+  transition-duration:.38s,.18s,.18s,.18s,.18s,.18s,.18s,.18s;
+  transition-timing-function:cubic-bezier(.34,1.56,.64,1),ease,ease,ease,ease,ease,ease,ease;
+  -webkit-tap-highlight-color:transparent}
+.abx-action:active,.abx-inline-actions button:active,#br-like:active,.chip:active,.tgpill:active,.tgbtn:active,.tgcircle:active,.ab-profile-hero .ar .b:active,.ab-sticker:active{scale:.94;transition-duration:.08s}
+[data-abpop]{animation:abPop .52s cubic-bezier(.34,1.56,.64,1)}
+
+/* ---------- numerals and reading comfort ---------- */
+:where(time,small,button,audio,.abx-post-meta,.tgcap,.tgfoot,[id*="timer"],[class*="timer"],[id*="count"],[class*="count"],[id*="like"],[class*="duration"],[class*="badge"]){font-variant-numeric:tabular-nums}
+:where(h1,h2,h3){text-wrap:balance}
+:where(p,li,.bm,.abx-wall-post p,.abx-bulletin p){text-wrap:pretty}
+:where(button,a,[role="button"],input,textarea,select):focus-visible{outline:2px solid var(--ab-accent,#a94b65);outline-offset:2px}
+
+/* ---------- winter: hairline frost on card edges (switches off with the snow toggle) ---------- */
+:where(html.ab-winter-on #ct .c,html.ab-winter-on #ct .abx-card,html.ab-winter-on #ct .abx-wall-post,html.ab-winter-on #ct .abx-bulletin){position:relative}
+html.ab-winter-on #ct:not(:has(#lay)) :is(.c,.abx-card,.abx-wall-post,.abx-bulletin)::before{
+  content:"";position:absolute;inset:0;z-index:1;padding:1px;border-radius:inherit;pointer-events:none;
+  background:
+    radial-gradient(130px 56px at 0 0,rgba(236,240,245,.55),transparent 72%),
+    radial-gradient(170px 48px at 100% 0,rgba(214,222,232,.34),transparent 72%),
+    radial-gradient(90px 40px at 100% 100%,rgba(214,222,232,.16),transparent 75%),
+    linear-gradient(180deg,rgba(226,232,240,.20),rgba(226,232,240,.04) 38%,transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude}
+:root[data-theme="light"] #ct:not(:has(#lay)) :is(.c,.abx-card,.abx-wall-post,.abx-bulletin)::before{
+  background:radial-gradient(130px 56px at 0 0,rgba(112,122,134,.40),transparent 72%),radial-gradient(170px 48px at 100% 0,rgba(130,140,152,.26),transparent 72%),linear-gradient(180deg,rgba(112,122,134,.14),transparent 60%)}
+
+/* ---------- winter: archive stamp ---------- */
+.ab-winter-stamp{display:flex;align-items:center;gap:14px;margin:12px 0 14px;padding:10px 12px 10px 10px;border:1px solid var(--ln,#49323d);border-radius:16px;background:color-mix(in srgb,var(--cd,#21171e) 88%,transparent);color:var(--tx,#f4edf0);position:relative;animation:abRise .5s cubic-bezier(.22,1,.36,1) both}
+.ab-ws-seal{flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-content:center;text-align:center;rotate:-6deg;
+  border:1px solid rgba(214,222,232,.55);box-shadow:inset 0 0 0 4px var(--cd,#21171e),inset 0 0 0 5px rgba(214,222,232,.32);color:#e4e9ef;
+  animation:abSeal .55s cubic-bezier(.34,1.56,.64,1) .12s both}
+.ab-ws-seal b{font-size:23px;line-height:1;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.ab-ws-seal em{font-style:normal;font-size:10px;line-height:1.3;color:rgba(214,222,232,.72)}
+.ab-ws-text{display:grid;gap:3px;min-width:0;flex:1}
+.ab-ws-vol{font-size:12px;font-weight:650;color:var(--mu,#b7a7af)}
+.ab-ws-line{font-size:14px;line-height:1.35;text-wrap:balance}
+.ab-ws-x{flex:none;align-self:flex-start;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--mu,#b7a7af);font-size:20px;line-height:1;cursor:pointer}
+.ab-ws-x:hover{background:var(--sd,#30212a);color:var(--tx,#f4edf0)}
+.ab-winter-stamp.out{opacity:0;translate:0 -6px;transition:opacity .24s,translate .24s}
+@keyframes abSeal{from{opacity:0;scale:1.35;rotate:-14deg}to{opacity:1;scale:1;rotate:-6deg}}
+:root[data-theme="light"] .ab-ws-seal{color:#4a5059;border-color:rgba(74,80,89,.5);box-shadow:inset 0 0 0 4px var(--cd,#fff),inset 0 0 0 5px rgba(74,80,89,.28)}
+:root[data-theme="light"] .ab-ws-seal em{color:rgba(74,80,89,.75)}
+@media (max-width:380px){.ab-winter-stamp{gap:10px}.ab-ws-seal{width:54px;height:54px}.ab-ws-seal b{font-size:20px}}
+
+/* ---------- motion preferences ---------- */
+@media (prefers-reduced-motion:reduce){
+  html body #ct.tg-a-tab,html body #ct.tg-a-push,html body #ct.tg-a-back,html body #ct.tg-a-tab>*,.ab-winter-stamp,.ab-ws-seal,[data-abpop]{animation:none!important}
+}

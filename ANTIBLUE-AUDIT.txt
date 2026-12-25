@@ -1,0 +1,60 @@
+APPLE BOOK — ANTI-BLUE AUDIT
+Date: 2026-12-16
+
+Scope
+- Reviewed the served HTML, CSS, JavaScript, manifest and service-worker references in this project folder.
+- No screenshot was attached to this request, so this is a source-code audit, not a pixel-by-pixel screenshot inspection.
+- The shipped default shell is burgundy/graphite. The color audit runs on load, route changes, theme/layout changes and DOM/style mutations.
+
+Default / non-custom accents corrected
+- Rules navigation icon: #7f90a3 (cool slate-blue) -> #b59eaa (warm archive rose-grey).
+- Bottom navigation Contacts: #83c9f4 / #347fae -> var(--ab-accent) / var(--ab-accent-2).
+- Bottom navigation Calls: #7be39a / #27944f -> var(--ab-accent) / var(--ab-accent-2).
+- Bottom navigation Chats: #7ed9e5 / #8f2947 -> var(--ab-accent) / var(--ab-accent-2).
+- Bottom navigation Chronicle: #a8dce4 / #3d8797 -> var(--ab-accent) / var(--ab-accent-2).
+- Bottom navigation Settings: #b9c9d8 / #607d91 -> var(--ab-accent) / var(--ab-accent-2).
+- Bottom navigation Blogs remains theme-token driven too: var(--ab-accent) / var(--ab-accent-2).
+- Random HSL avatar gradients -> fixed burgundy gradient #a94b65 -> #4b1b2d.
+- New profile cover hue randomization -> burgundy hue 345; legacy cover hues in blue/cyan range (165–255) normalize to 345.
+- Legacy global teal accent defaults (#278fa2 / #176b7c) remain normalized to #8f2947 / #702039 by the existing preference normalizer.
+
+Custom-theme values deliberately retained
+These are not defaults. They remain stored only inside explicitly named, user-selectable custom themes/layouts, and the runtime auditor exempts the active custom-layout root so each selected theme can keep its own actual palette.
+- Neon Night: cyan accents and pale-cyan text.
+- Midnight Blue: deep navy, blue links and blue glow.
+- Ocean Glass: ocean blue / cyan glass palette.
+- Vaporwave: cyan neon highlight.
+- Synthwave: cyan neon highlight.
+- Windows 98: classic teal desktop and blue title-bar/link colors.
+- Frutiger Aero: sky-blue glass palette.
+- Starry Night: navy night palette and pale-blue links.
+- Snowfall: blue winter palette.
+- Aqua Bubbles: aqua / cyan palette.
+- User layout Cyan Glow Night: teal / cyan palette.
+- User layout Snow Wasteland: cool blue-grey winter palette.
+
+Exhaustive blue/cyan/purple-blue HEX values found in those custom-theme definitions (71 unique values):
+#000080, #0000ee, #005a8a, #008080, #00e5ff, #00fff6, #00fff7, #04222a, #053a4d, #07213f, #07323a, #07344a, #073a4f, #097a71, #0a1230, #0a3b52, #0a4750, #0a5f80, #0a9a8a, #0b1b33, #0b4b55, #0b4fca, #0b5d8f, #0c5560, #0d1b4a, #0ff, #1084d0, #1b2d6b, #1c3a63, #1cccbf, #1d6f92, #1e40af00, #1e7fb0, #1f8db8, #2a2340, #2b3a4a, #2b5b8a, #2f93bb, #35c4f0, #385a80, #3aa8d1, #3b5bdb, #3c2f8a, #3fb6e0, #4a5a6c, #4a78a8, #4aa9cf, #4fb3e0, #5d6677, #5fa8e8, #6a5acd, #6b7a8c, #6da5ac, #6f9bc8, #79c7e6, #7c8b9e, #7df9ff, #7eb4d6, #7efff5, #8b9bb0, #8fb0ff, #8fd0ff, #9fb6ff, #9fdcf5, #9fe4ff, #9fe6ff, #a8d8ff, #a9e6ff, #bdf0ff, #bfe0ff, #bfe3ff
+
+Additional RGB/RGBA values found in custom-theme definitions (27 unique values):
+rgb(15 18 82 / 48%), rgba(0,0,30,.5), rgba(0,0,40,.5), rgba(0,229,255,.1), rgba(0,229,255,.35), rgba(0,60,90,.2), rgba(0,60,90,.28), rgba(0,60,90,.35), rgba(0,70,110,.25), rgba(0,90,130,.28), rgba(10,18,50,.6), rgba(106,90,205,.35), rgba(120,150,255,.25), rgba(120,200,255,0.8), rgba(150,170,255,.3), rgba(160,210,255,.7), rgba(180,230,255,0.1), rgba(190,230,255,.55), rgba(190,235,255,.5), rgba(40,50,70,.28), rgba(43, 58, 74, 0.12), rgba(43, 58, 74, 0.14), rgba(43,58,74,.15), rgba(43,58,74,.18), rgba(60,80,110,.08), rgba(60,80,110,.12), rgba(60,80,110,.3)
+
+Runtime normalizer
+- Detects named blue/cyan colors, HEX, RGB/RGBA and HSL/HSLA values in computed foregrounds, backgrounds, gradients, borders, outlines, shadows, SVG fill/stroke, accent-color and pseudo-elements.
+- Replaces unauthorized default-shell colors with the active theme accent; active custom layouts are preserved.
+- Reports repaired element categories and counts in the browser console under [Apple Book · Theme Audit].
+- The app-shell accent defaults are #8f2947 and #702039; Matrix layouts keep their own green palette.
+
+Profile/theme JSON backup
+- Added an Export JSON control to the Me / Settings screen.
+- Export includes the signed-in user's profile fields, profile GIF URL/style, saved layout and locally stored theme/layout/accent/palette preferences.
+- Passwords, password hashes, authentication tokens, session and credential keys are excluded.
+
+Validation
+- Node syntax check: passed for all shipped JavaScript files and all inline scripts.
+- HTML parse: passed.
+- CSS parse: passed for styles.css, chronicle.css and generated theme CSS templates.
+- Local HTML asset references: all resolve.
+- UI source language: English; no Cyrillic source text found in shipped files.
+- No omitted-code placeholders such as '// rest of code' were found. JavaScript spread syntax and literal UI ellipses are not placeholders.
+- A live browser/Supabase integration test was not completed; the Chromium headless run timed out. Do not interpret this audit as a live end-to-end test.

@@ -1,0 +1,45 @@
+APPLE BOOK — BURGUNDY DESIGN UPDATE
+
+This is a static GitHub Pages site. No npm install or npm run build step is required.
+
+1. Upload the complete contents of this folder to the root of the existing GitHub Pages repository. Preserve the assets/ and supabase/ directories.
+2. The new applebook-theme.js file is loaded after the existing interface scripts. Keep it beside index.html.
+3. The release uses a new service-worker cache (v24-theme-normalized). After deployment, hard-refresh the site (Ctrl+Shift+R). If an old shell remains visible, close the installed PWA/browser tab and reopen it once.
+4. No new Supabase migration is required for this visual update. Existing Chronicle and profile-GIF migrations remain unchanged.
+
+Design and behavior changes:
+- Restored a deep burgundy base accent and removed the cyan/blue treatment from the main interface, chat, player, Chronicle actions and glass navigation.
+- Added active-layout palette detection. Custom profile layouts provide their own accent to the Chronicle/Bulletins route; Matrix-style green and other layout colors are not overwritten by the global burgundy default.
+- Reworked the authentication background and form styling; removed the monogram badge and small branding tagline from the sign-in/register surface.
+- Restyled Edit Profile, My Profile, People cards, Messages and Chronicle surfaces.
+- Added a quick atmosphere selector to My Profile. The selected mood is saved with the existing profile record.
+- Standardized displayed dates to English (UK) formatting.
+
+Validation performed:
+- node --check passed for every external JavaScript file and all inline scripts in index.html.
+- CSS parsing passed for the base stylesheets and the injected refinement/theme style layers.
+- Local HTML references and all service-worker core files were checked.
+- Source scan found no Cyrillic text in the shipped interface source files.
+- A live browser/Supabase integration test was not completed in this environment.
+
+
+Visual refinement update — 16 December 2026
+- The application shell now uses a deep burgundy default accent and warm charcoal surfaces.
+- Theme accents are normalized before being applied to shared components. A selected profile layout may retain its own valid theme palette; Matrix layouts retain green accents.
+- Legacy teal/blue preference defaults are normalized to the burgundy brand accent.
+- Login and registration use the editorial burgundy composition without a mascot mark or feature chips.
+- The service-worker cache was advanced to applebook-shell-v24-theme-normalized.
+- No additional Supabase migration is required for this visual-only update.
+
+
+Anti-blue audit and backup update — 16 December 2026
+- Replaced non-theme blue/teal shell colors in the glass navigation, chat hover surface, empty states, profile refinement dialog, and legacy chart accent with burgundy/rose/graphite values.
+- Kept blue/cyan only inside explicitly named, user-selectable layouts/themes such as Midnight Blue, Ocean Glass, Windows 98, Frutiger Aero, Starry Night, Snowfall, Aqua Bubbles, Neon Night, and Cyan Glow Night. The live audit deliberately skips the active profile-layout root so a selected theme keeps its own palette.
+- Added a runtime anti-blue style audit. It checks computed text, surfaces, borders, outlines and shadows after theme/layout mutations and page load, repairs unauthorized blue/cyan app-shell styles to the active accent, and writes a concise report to the browser console.
+- Added a Profile & theme backup card to Me → Settings. It downloads a JSON backup containing the current profile fields, profile photo/GIF URL and display style, an embedded GIF copy when the source permits CORS and is no larger than 8 MB, selected layout, and locally stored theme preferences. Passwords, password hashes, tokens and authentication material are excluded.
+- Advanced the service-worker cache to applebook-shell-v26-antiblue-backup. Hard-refresh after deployment (Ctrl+Shift+R).
+- The JSON export is a backup/download feature; it does not automatically restore/import a backup.
+- No Supabase schema or migration changes are required.
+
+- Added `applebook-tools.js` to the service-worker core asset list.
+- Added `ANTIBLUE-AUDIT.txt` with the exhaustive custom-theme color inventory and validation summary.
